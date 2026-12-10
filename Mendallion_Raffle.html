@@ -1,57 +1,492 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Animated Raffle Draw</title>
+<title>2026 Bonny Location Staff Spouses Raffle Draw</title>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
 <style>
-:root{--accent1:#00c6ff;--accent2:#0072ff;--accent3:#00ff80}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:radial-gradient(circle at 10% 20%,#081028,#071428 35%,#0b2a3a 70%,#071428);color:#fff;text-align:center;padding:24px}
-h1{font-size:clamp(2rem,5vw,4rem);margin:18px 0 30px;background:linear-gradient(90deg,var(--accent1),var(--accent3),#ffd166);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.panel{max-width:950px;margin:0 auto 24px;padding:24px;background:rgba(255,255,255,.07);border-radius:16px;box-shadow:0 12px 30px #0005}
-.controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
-input,button{font-size:1rem;padding:12px 16px;border-radius:9px;border:0}
-input[type=file],input[type=number]{background:#fff;color:#111;max-width:100%}
-button{cursor:pointer;font-weight:700;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#00151f}
-button:disabled{opacity:.45;cursor:not-allowed}
-#winnerCard{display:none;margin:24px auto;padding:30px 20px;max-width:700px;border-radius:18px;background:linear-gradient(180deg,#fff,#eaf7ff);color:#004aad;box-shadow:0 12px 35px #0006}
-#winnerName{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;overflow-wrap:anywhere}
-#rollingName{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:700;min-height:55px;margin:18px 0;color:#00ffb3}
-table{width:100%;border-collapse:collapse;background:#fff;color:#111;border-radius:10px;overflow:hidden}
-th,td{padding:13px;border-bottom:1px solid #ddd;text-align:center}
-th{background:#0072ff;color:#fff}
-#status{margin-top:12px;color:#c9eaff}
-@media(max-width:600px){body{padding:12px}.panel{padding:15px}th,td{padding:9px;font-size:.9rem}}
+:root {
+  --navy: #08152e;
+  --navy-light: #12284a;
+  --blue: #2463eb;
+  --gold: #e9bd63;
+  --gold-light: #ffe6a8;
+  --white: #ffffff;
+  --muted: #aebbd0;
+  --green: #55d6a2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 35px 16px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 15% 10%, #1b3764 0, transparent 32%),
+    radial-gradient(circle at 90% 85%, #173d55 0, transparent 30%),
+    linear-gradient(135deg, #050d1d, #0c1c37 55%, #071326);
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 12px auto;
+  max-width: 850px;
+  font-size: clamp(27px, 5vw, 46px);
+  line-height: 1.15;
+  font-weight: 850;
+  color: var(--gold-light);
+  text-shadow: 0 4px 20px #0008;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+.main-card {
+  background: linear-gradient(145deg, #142847, #0d1d36);
+  border: 1px solid #ffffff20;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 25px 65px #0008;
+  overflow: hidden;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #e9bd631c;
+  color: var(--gold);
+  font-size: 21px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.section-heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.upload-area {
+  border: 1.5px dashed #e9bd6380;
+  background: #ffffff08;
+  padding: 23px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.upload-symbol {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.upload-area p {
+  color: var(--muted);
+  margin: 7px 0;
+  font-size: 13px;
+}
+
+input[type="file"] {
+  max-width: 100%;
+  color: var(--white);
+  margin-top: 12px;
+}
+
+input[type="file"]::file-selector-button {
+  background: var(--gold);
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 14px;
+  margin-right: 10px;
+  color: #18243a;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin: 23px 0;
+}
+
+.field {
+  text-align: left;
+}
+
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+input[type="number"] {
+  width: 110px;
+  height: 44px;
+  border: 1px solid #ffffff25;
+  border-radius: 9px;
+  background: #09172c;
+  color: white;
+  padding: 10px;
+  font-size: 16px;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 19px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform .2s, opacity .2s, box-shadow .2s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px #0004;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.primary-btn {
+  color: #17243a;
+  background: linear-gradient(135deg, #ffe5a1, #d9a63e);
+}
+
+.secondary-btn {
+  color: white;
+  background: #294568;
+  border: 1px solid #ffffff20;
+}
+
+.download-btn {
+  color: #09251d;
+  background: linear-gradient(135deg, #79edbd, #39bd8d);
+}
+
+.status {
+  text-align: center;
+  color: var(--green);
+  background: #55d6a211;
+  border: 1px solid #55d6a233;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 13px;
+  margin: 15px 0 22px;
+}
+
+.draw-stage {
+  background:
+    radial-gradient(circle at center, #203e66, #0a1830 72%);
+  border: 1px solid #e9bd6340;
+  border-radius: 18px;
+  padding: 27px 15px;
+  text-align: center;
+  margin: 20px 0;
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.draw-label {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+#rollingName {
+  color: white;
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  min-height: 42px;
+}
+
+.winner-card {
+  display: none;
+  margin: 20px 0;
+  text-align: center;
+  padding: 25px 18px;
+  color: #18243a;
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff8e9, #f3d58e);
+  box-shadow: 0 10px 35px #0005;
+  animation: reveal .65s ease;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: scale(.92) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.winner-trophy {
+  font-size: 35px;
+}
+
+.winner-caption {
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: 900;
+  color: #91671d;
+  margin: 8px 0;
+}
+
+#winnerName {
+  font-size: clamp(24px, 5vw, 39px);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.table-section {
+  margin-top: 28px;
+  border-top: 1px solid #ffffff20;
+  padding-top: 25px;
+}
+
+.table-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.table-title h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.winner-count {
+  color: var(--gold-light);
+  background: #e9bd631c;
+  border: 1px solid #e9bd6340;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #ffffff20;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 300px;
+}
+
+thead {
+  background: linear-gradient(90deg, #bd8b36, #e9bd63);
+  color: #15233a;
+}
+
+th, td {
+  padding: 14px 17px;
+  text-align: left;
+}
+
+th {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+td {
+  font-size: 14px;
+  border-bottom: 1px solid #ffffff12;
+}
+
+tbody tr {
+  background: #ffffff08;
+}
+
+tbody tr:nth-child(even) {
+  background: #ffffff12;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+td:first-child, th:first-child {
+  width: 75px;
+  text-align: center;
+}
+
+.empty-row {
+  color: var(--muted);
+  text-align: center !important;
+  padding: 24px;
+}
+
+.footer {
+  text-align: center;
+  color: #899ab4;
+  font-size: 12px;
+  margin-top: 22px;
+}
+
+@media(max-width:600px) {
+  body { padding: 22px 11px; }
+  .main-card { padding: 17px; border-radius: 17px; }
+  .controls { align-items: stretch; }
+  .controls button { flex: 1 1 42%; }
+  .field { width: 100%; }
+  input[type="number"] { width: 100%; }
+  .table-title { align-items: flex-start; }
+  th, td { padding: 12px 10px; }
+}
 </style>
 </head>
+
 <body>
-<h1>🎊 2026 Bonny Location Mendallion Award Staffs spouse's Raffle Draw</h1>
+<div class="container">
 
-<div class="panel">
-  <h2>Upload Participant List</h2>
-  <p>Upload an Excel or CSV file containing one column only: <strong>Name</strong>.</p>
-  <div class="controls">
-    <input type="file" id="participantFile" accept=".xlsx,.xls,.csv">
-    <label for="winnerCount">Number of winners:</label>
-    <input type="number" id="winnerCount" min="1" value="1" style="width:100px">
-    <button id="startDraw" disabled>Start Draw</button>
-    <button id="resetDraw">Reset</button>
-    <button id="downloadWinners" disabled>Download Winners</button>
-  </div>
-  <div id="status">No participant file uploaded.</div>
-  <div id="rollingName"></div>
-  <div id="winnerCard"><div style="font-size:1.2rem;margin-bottom:10px">🏆 WINNER</div><div id="winnerName"></div></div>
-</div>
+  <header class="header">
+    <div class="eyebrow">✦ Celebration • Recognition • Appreciation ✦</div>
+    <h1>2026 Bonny Location<br>Staff Spouses Raffle Draw</h1>
+    <p class="subtitle">Mendallion Award Celebration</p>
+  </header>
 
-<div class="panel">
-  <h2>🏆 Winners</h2>
-  <table>
-    <thead><tr><th style="width:70px">#</th><th>Winner Name</th></tr></thead>
-    <tbody id="winnerRows"></tbody>
-  </table>
+  <main class="main-card">
+
+    <div class="section-heading">
+      <div class="section-icon">📋</div>
+      <div>
+        <h2>Participant Registration</h2>
+        <p>Upload the official list of eligible participants.</p>
+      </div>
+    </div>
+
+    <div class="upload-area">
+      <div class="upload-symbol">📂</div>
+      <strong>Upload Participant List</strong>
+      <p>Excel or CSV file with a column headed <strong>Name</strong>.</p>
+      <input type="file" id="participantFile" accept=".xlsx,.xls,.csv">
+    </div>
+
+    <div class="controls">
+      <div class="field">
+        <label for="winnerCount">NUMBER OF WINNERS</label>
+        <input type="number" id="winnerCount" min="1" value="1">
+      </div>
+
+      <button class="primary-btn" id="startDraw" disabled>
+        🏆 START DRAW
+      </button>
+
+      <button class="secondary-btn" id="resetDraw">
+        ↻ RESET
+      </button>
+
+      <button class="download-btn" id="downloadWinners" disabled>
+        ↓ DOWNLOAD WINNERS
+      </button>
+    </div>
+
+    <div class="status" id="status">
+      Awaiting participant list upload.
+    </div>
+
+    <section class="draw-stage">
+      <div class="draw-label">✦ THE LUCKY WINNER ✦</div>
+      <div id="rollingName">The draw will begin shortly...</div>
+    </section>
+
+    <section class="winner-card" id="winnerCard">
+      <div class="winner-trophy">🏆</div>
+      <div class="winner-caption">CONGRATULATIONS</div>
+      <div id="winnerName"></div>
+    </section>
+
+    <section class="table-section">
+      <div class="table-title">
+        <h2>🏆 Official Winners' List</h2>
+        <span class="winner-count" id="winnerCountLabel">0 WINNERS</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>S/N</th>
+              <th>Winner's Name</th>
+            </tr>
+          </thead>
+          <tbody id="winnerRows">
+            <tr>
+              <td colspan="2" class="empty-row">
+                Winners will appear here after the draw.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    2026 Bonny Location Mendallion Award Celebration
+    <br>Fair Draw • One Selection Per Participant
+  </footer>
+
 </div>
 
 <script>
@@ -69,143 +504,222 @@ const winnerCard = document.getElementById("winnerCard");
 const winnerName = document.getElementById("winnerName");
 const winnerRows = document.getElementById("winnerRows");
 const downloadButton = document.getElementById("downloadWinners");
+const winnerCountLabel = document.getElementById("winnerCountLabel");
+
+function updateWinnerCount() {
+  winnerCountLabel.textContent =
+    `${winners.length} ${winners.length === 1 ? "WINNER" : "WINNERS"}`;
+}
+
+function showEmptyTable() {
+  winnerRows.innerHTML = `
+    <tr>
+      <td colspan="2" class="empty-row">
+        Winners will appear here after the draw.
+      </td>
+    </tr>`;
+  updateWinnerCount();
+}
 
 fileInput.addEventListener("change", async event => {
   const file = event.target.files[0];
   if (!file) return;
 
-  const data = await file.arrayBuffer();
-  const workbook = XLSX.read(data, {type:"array"});
-  const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-  const rows = XLSX.utils.sheet_to_json(firstSheet, {defval:""});
+  try {
+    const data = await file.arrayBuffer();
+    const workbook = XLSX.read(data, { type: "array" });
+    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
 
-  if (!rows.length) {
-    alert("The uploaded file is empty.");
-    return;
-  }
+    if (!rows.length) {
+      alert("The uploaded file is empty.");
+      fileInput.value = "";
+      return;
+    }
 
-  const headers = Object.keys(rows[0]);
-  const nameHeader = headers.find(header => header.trim().toLowerCase() === "name");
+    const headers = Object.keys(rows[0]);
+    const nameHeader = headers.find(
+      header => header.trim().toLowerCase() === "name"
+    );
 
-  if (!nameHeader) {
-    alert('The participant file must contain a column headed "Name".');
+    if (!nameHeader) {
+      alert('The participant file must contain a column headed "Name".');
+      fileInput.value = "";
+      return;
+    }
+
+    allParticipants = rows
+      .map(row => String(row[nameHeader] ?? "").trim())
+      .filter(name => name.length > 0);
+
+    if (!allParticipants.length) {
+      alert("No participant names were found.");
+      fileInput.value = "";
+      return;
+    }
+
+    availableParticipants = [...allParticipants];
+    winners = [];
+
+    winnerCard.style.display = "none";
+    rollingName.textContent = "Ready for the draw!";
+    showEmptyTable();
+
+    winnerCountInput.max = availableParticipants.length;
+    winnerCountInput.value = Math.min(
+      Number(winnerCountInput.value) || 1,
+      availableParticipants.length
+    );
+
+    startButton.disabled = false;
+    downloadButton.disabled = true;
+
+    statusText.textContent =
+      `${allParticipants.length} participants successfully loaded.`;
+
+  } catch (error) {
+    alert("Unable to read this file. Please check the Excel or CSV format.");
     fileInput.value = "";
-    return;
   }
-
-  allParticipants = rows
-    .map(row => String(row[nameHeader] ?? "").trim())
-    .filter(name => name.length > 0);
-
-  if (!allParticipants.length) {
-    alert("No participant names were found in the file.");
-    return;
-  }
-
-  availableParticipants = [...allParticipants];
-  winners = [];
-  winnerRows.innerHTML = "";
-  winnerCard.style.display = "none";
-  rollingName.textContent = "";
-  startButton.disabled = false;
-  downloadButton.disabled = true;
-  winnerCountInput.max = availableParticipants.length;
-  statusText.textContent = `${allParticipants.length} participants loaded successfully.`;
 });
 
 startButton.addEventListener("click", async () => {
   if (drawing) return;
+
   const requestedCount = Number.parseInt(winnerCountInput.value, 10);
 
   if (!Number.isInteger(requestedCount) || requestedCount < 1) {
     alert("Enter a valid number of winners.");
     return;
   }
+
   if (requestedCount > availableParticipants.length) {
-    alert(`Only ${availableParticipants.length} participants remain available.`);
+    alert(`Only ${availableParticipants.length} participants remain.`);
     return;
   }
 
   drawing = true;
   startButton.disabled = true;
   fileInput.disabled = true;
-  winners = [];
+  winnerCountInput.disabled = true;
+  downloadButton.disabled = true;
 
-  // Shuffle the participant list and select winners without repetition.
+  winners = [];
+  winnerCard.style.display = "none";
+  winnerRows.innerHTML = "";
+  updateWinnerCount();
+
   const shuffled = [...availableParticipants];
+
+  // Fisher-Yates shuffle for random selection without repetition.
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
+
   winners = shuffled.slice(0, requestedCount);
   availableParticipants = shuffled.slice(requestedCount);
 
-  winnerRows.innerHTML = "";
-  winnerCard.style.display = "none";
+  for (let i = 0; i < winners.length; i++) {
+    const selectedWinner = winners[i];
 
-  for (const winner of winners) {
-    await animateName(winner);
+    await animateName(selectedWinner);
+
     const row = document.createElement("tr");
     const numberCell = document.createElement("td");
     const nameCell = document.createElement("td");
-    numberCell.textContent = String(winnerRows.children.length + 1);
-    nameCell.textContent = winner;
+
+    numberCell.textContent = String(i + 1);
+    nameCell.textContent = selectedWinner;
+
     row.append(numberCell, nameCell);
     winnerRows.appendChild(row);
+
+    updateWinnerCount();
+
+    winnerName.textContent = selectedWinner;
+    winnerCard.style.display = "block";
   }
 
-  winnerCard.style.display = "block";
-  winnerName.textContent = winners.join(" • ");
-  rollingName.textContent = "";
-  statusText.textContent = `${winners.length} winner(s) selected. ${availableParticipants.length} participant(s) remain.`;
+  rollingName.textContent = "The draw is complete!";
+  statusText.textContent =
+    `${winners.length} winner(s) selected successfully. ` +
+    `${availableParticipants.length} participant(s) remain.`;
 
   if (typeof confetti === "function") {
-    confetti({particleCount:250, spread:120, origin:{y:0.6}});
+    confetti({
+      particleCount: 220,
+      spread: 110,
+      origin: { y: 0.6 }
+    });
   }
 
   downloadButton.disabled = false;
   startButton.disabled = availableParticipants.length === 0;
   fileInput.disabled = false;
+  winnerCountInput.disabled = false;
   drawing = false;
 });
 
 function animateName(finalName) {
   return new Promise(resolve => {
     let count = 0;
+
     const interval = setInterval(() => {
-      const randomName = availableParticipants[Math.floor(Math.random() * availableParticipants.length)] || finalName;
+      const randomName =
+        availableParticipants[
+          Math.floor(Math.random() * availableParticipants.length)
+        ] || finalName;
+
       rollingName.textContent = randomName;
       count++;
-      if (count >= 25) {
+
+      if (count >= 30) {
         clearInterval(interval);
         rollingName.textContent = `🏆 ${finalName}`;
         resolve();
       }
-    }, 90);
+    }, 85);
   });
 }
 
 document.getElementById("resetDraw").addEventListener("click", () => {
   if (drawing) return;
+
   availableParticipants = [...allParticipants];
   winners = [];
-  winnerRows.innerHTML = "";
+
   winnerCard.style.display = "none";
-  rollingName.textContent = "";
+  rollingName.textContent = allParticipants.length
+    ? "Ready for a new draw!"
+    : "The draw will begin shortly...";
+
+  showEmptyTable();
+
   downloadButton.disabled = true;
   startButton.disabled = allParticipants.length === 0;
+  fileInput.disabled = false;
+  winnerCountInput.disabled = false;
+
   winnerCountInput.max = availableParticipants.length || 1;
+
   statusText.textContent = allParticipants.length
     ? `${allParticipants.length} participants reloaded. Ready for a new draw.`
-    : "No participant file uploaded.";
+    : "Awaiting participant list upload.";
 });
 
 downloadButton.addEventListener("click", () => {
   if (!winners.length) return;
-  const worksheet = XLSX.utils.aoa_to_sheet([["Winner Name"], ...winners.map(name => [name])]);
+
+  const worksheet = XLSX.utils.aoa_to_sheet([
+    ["S/N", "Winner Name"],
+    ...winners.map((name, index) => [index + 1, name])
+  ]);
+
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, worksheet, "Winners");
-  XLSX.writeFile(workbook, "Raffle_Winners.xlsx");
+
+  XLSX.writeFile(workbook, "2026_Bonny_Raffle_Winners.xlsx");
 });
 </script>
 </body>
